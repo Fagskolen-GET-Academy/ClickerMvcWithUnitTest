@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+    <style>
+        div {
+            font-size: 300%;
+            user-select: none;
+        }
+    </style>
+    <script src="controller.js"></script>
+</head>
+
+<body>
+    <div id="app"></div>
+
+    <script>
+        const model = {
+            points: 0,
+            pointsPerClick: 1,
+            smileyIndex: 0
+        };
+
+        updateView();
+        function updateView() {
+            var smiley = model.smileyIndex == 0 ? '😀' : '😁';
+            document.getElementById('app').innerHTML = /*HTML*/`
+                <div id="image" onclick="doClick()">${smiley}</div>
+                <div id="pointsInfo">${model.points}</div>
+                ${model.points < 10 ? '' : /*HTML*/`
+                    <button onclick="buyUpgrade()">Kjøp oppgradering (10 poeng)</button>`
+                }
+            `;
+        }
+    </script>
+</body>
+
+</html>

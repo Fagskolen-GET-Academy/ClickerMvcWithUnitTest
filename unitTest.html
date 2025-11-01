@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Test Suite</title>
+    <link rel="stylesheet" href="https://code.jquery.com/qunit/qunit-2.12.0.css">
+</head>
+
+<body>
+    <div id="qunit"></div>
+    <div id="qunit-fixture"></div>
+    <script src="controller.js"></script>
+    <script src="https://code.jquery.com/qunit/qunit-2.12.0.js"></script>
+
+    <script>
+
+        // model - deklarere variablene, men gi verdi i hver enkelt test
+        const model = {
+            points: 0,
+            pointsPerClick: 1,
+            smileyIndex: 0
+        };
+
+        // view - vi trenger en dummyversjon av updateView()
+        function updateView() { }
+
+        QUnit.test('click increases points by 1', function (assert) {
+            // arrange
+            model.points = 0;
+            model.pointsPerClick = 1;
+            model.smileyIndex = 0;
+
+            // act
+            doClick();
+
+            // assert
+            assert.equal(model.points, 1);
+            assert.equal(model.smileyIndex, 1);
+        });
+
+        QUnit.test('click increases points by 9', function (assert) {
+            // arrange
+            model.points = 0;
+            model.pointsPerClick = 9;
+            model.smileyIndex = 0;
+
+            // act
+            doClick();
+
+            // assert
+            assert.equal(model.points, 9);
+            assert.equal(model.smileyIndex, 1);
+        });
+
+        QUnit.test('no upgrade', function (assert) {
+            // arrange
+            model.points = 0;
+            model.pointsPerClick = 1;
+            model.smileyIndex = 0;
+
+            // act
+            buyUpgrade();
+
+            // assert
+            assert.equal(model.pointsPerClick, 1);
+        });
+
+        QUnit.test('upgrade', function (assert) {
+            // arrange
+            model.points = 20;
+            model.pointsPerClick = 1;
+            model.smileyIndex = 0;
+
+            // act
+            buyUpgrade();
+
+            // assert
+            assert.equal(model.pointsPerClick, 2);
+            assert.equal(model.points, 10);
+        });
+    </script>
+</body>
+
+</html>
